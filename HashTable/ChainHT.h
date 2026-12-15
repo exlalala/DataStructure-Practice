@@ -93,7 +93,6 @@ void Success_Search(ChainHT HT) {
 
 void Unsuccess_Search(ChainHT HT) {
 	int count[m] = { 0 };
-	int j = 0;
 	for (int i = 0;i < HT->size;i++) {
 		LNode* temp = HT->list[i];
 		if (temp == NULL) {
@@ -107,7 +106,6 @@ void Unsuccess_Search(ChainHT HT) {
 			}
 			count[idx]++;
 		}
-		j = 0;
 	}
 	int total = 0;
 	for (int i = 0; i < HT->size;i++) {
