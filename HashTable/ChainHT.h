@@ -73,8 +73,9 @@ void Output(ChainHT HT) {
 }
 
 void Success_Search(ChainHT HT) {
+	if(!HT||HT->count==0)  return;
 	int count[m] = { 0 };
-	int j = 0;
+	int j = 1;
 	for(int i=0;i<HT->size;i++){
 		LNode* temp = HT->list[i];
 		while (temp != NULL) {
@@ -84,14 +85,15 @@ void Success_Search(ChainHT HT) {
 		}
 		j = 0;
 	}
-	int fenzi = 0;
+	int total = 0;
 	for (int i = 0; i < n ;i++) {
-		fenzi += count[i]*(i+1);
+		total += count[i]*(i+1);
 	}
-	cout << "查找成功时，平均查找长度为：" << 1.0 * fenzi / HT->count << endl;
+	cout << "查找成功时，平均查找长度为：" << 1.0 * total / HT->count << endl;
 }
 
 void Unsuccess_Search(ChainHT HT) {
+	if(!HT)  return;
 	int count[m] = { 0 };
 	for (int i = 0;i < HT->size;i++) {
 		LNode* temp = HT->list[i];
