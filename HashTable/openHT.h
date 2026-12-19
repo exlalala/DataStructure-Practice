@@ -51,7 +51,7 @@ void Insert(OpenHT HT, ElemType e) {
 		}
 		HT->es[hi] = e;
 	}
-	else if (HT->type == Quadratic) {
+	else {
 		int cnt = 1;
 		while (HT->es[hi] != -1) {
 			Probe_Quadratic(HT, hi, h0, cnt);
@@ -92,7 +92,7 @@ void Success_Search(OpenHT HT) {
 void Unsuccess_Search(OpenHT HT) {
 	if (!HT)	return;
 	int total = 0;
-	for (int i = 0;i < HT->count;i++) {
+	for (int i = 0;i < MOD;i++) {
 		int cnt = 1;
 		int temp = i;
 		int h0 = temp;
@@ -110,6 +110,6 @@ void Unsuccess_Search(OpenHT HT) {
 	}
 	cout << "查找失败时，平均查找次数为：" ;
 	if (HT->type == Linear)	cout << 1.0 * total / MOD << endl;
-	else  cout << 1.0 * total / HT->count << endl;
+	else  cout << 1.0 * total / MOD << endl;
 }
 	
